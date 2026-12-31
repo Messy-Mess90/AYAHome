@@ -358,7 +358,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun launchSecondaryDrawerActivity(secondaryDisplayId: Int): Boolean {
-        val intent = Intent(this, SecondaryDrawerActivity::class.java).apply {
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_SECONDARY_HOME)
+            setClass(this@MainActivity, SecondaryDrawerActivity::class.java)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
             putExtra(SecondaryDrawerActivity.EXTRA_SECONDARY_DISPLAY_ID, secondaryDisplayId)
         }

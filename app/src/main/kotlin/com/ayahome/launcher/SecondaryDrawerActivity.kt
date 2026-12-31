@@ -172,6 +172,11 @@ class SecondaryDrawerActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (stickNavigator.onGenericMotionEvent(ev)) return true
         return super.dispatchGenericMotionEvent(ev)

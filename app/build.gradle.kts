@@ -22,7 +22,7 @@ val releaseKeyAlias: String? =
 val releaseKeyPassword: String? =
     System.getenv("AYAHOME_KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
 
-val appVersionName = (findProperty("versionName") as String?)?.removePrefix("v") ?: "1.0.0"
+val appVersionName = (findProperty("versionName") as String?)?.removePrefix("v") ?: "1.0.1"
 val appVersionCode = (findProperty("versionCode") as String?)?.toIntOrNull() ?: run {
     val parts = appVersionName.split('.').map { it.toIntOrNull() ?: 0 }
     val major = parts.getOrElse(0) { 1 }
